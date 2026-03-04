@@ -3,28 +3,28 @@ pipeline {
 
     stages {
 
-        stage('Clone Repository') {
+        stage('Checkout Code') {
             steps {
-                git 'https://github.com/hariprabhu80183/simple-html-app.git'
+                git branch: 'main', url: 'https://github.com/hariprabhu80183/simple-html-app.git'
             }
         }
 
         stage('Build Docker Image') {
             steps {
-                sh 'docker build -t html-app:v1 .'
+                bat 'docker build -t html-app:v1 .'
             }
         }
 
         stage('Stop Old Container') {
             steps {
-                sh 'docker stop html-container || true'
-                sh 'docker rm html-container || true'
+                bat 'docker stop html-container || exit 0'
+                bat 'docker rm html-container || exit 0'
             }
         }
 
         stage('Run Docker Container') {
             steps {
-                sh 'docker run -d -p 8081:80 --name html-container html-app:v1'
+                bat 'docker run -d -p 8081:80 --name html-container html-app:v1'
             }
         }
 
